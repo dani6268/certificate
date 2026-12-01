@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>View Profile Credentials</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #f2f5f9;
+      font-family: 'Patrick Hand', cursive, -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      color: #1e2532;
+    }
+
+    .card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 390px;
+      border-radius: 24px;
+      padding: 36px 28px 32px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      text-align: center;
+    }
+
+    .check-circle {
+      width: 68px;
+      height: 68px;
+      background-color: #e6f4ea;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 22px;
+    }
+
+    .check-circle svg {
+      width: 32px;
+      height: 32px;
+      stroke: #137333;
+      stroke-width: 3.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    h1 {
+      font-size: 32px;
+      line-height: 1.15;
+      font-weight: 700;
+      color: #1c222e;
+      margin-bottom: 14px;
+      letter-spacing: 0.4px;
+    }
+
+    .subtitle {
+      font-size: 17px;
+      line-height: 1.4;
+      color: #4a5568;
+      margin-bottom: 24px;
+      padding: 0 6px;
+    }
+
+    /* Form styles (Step 1) */
+    .form-group {
+      text-align: left;
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 17px;
+      font-weight: 700;
+      color: #1c222e;
+      margin-bottom: 8px;
+    }
+
+    input[type="email"],
+    input[type="number"],
+    input[type="text"] {
+      width: 100%;
+      padding: 13px 16px;
+      font-family: inherit;
+      font-size: 17px;
+      color: #1c222e;
+      background-color: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    input::placeholder {
+      color: #94a3b8;
+    }
+
+    .captcha-row {
+      display: flex;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .captcha-box {
+      flex: 0 0 42%;
+      background-color: #f4f6f9;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      font-weight: 700;
+      color: #1c222e;
+      letter-spacing: 0.5px;
+      user-select: none;
+    }
+
+    .captcha-input {
+      flex: 1;
+    }
+
+    .error-msg {
+      display: none;
+      color: #dc2626;
+      font-size: 15.5px;
+      margin-top: -6px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .error-msg.show {
+      display: block;
+    }
+
+    /* Confirmed view styles (Step 2) */
+    .divider {
+      border: 0;
+      height: 1px;
+      background: #e8ecf2;
+      margin: 0 0 24px;
+    }
+
+    .name {
+      font-size: 28px;
+      font-weight: 700;
+      color: #1c222e;
+      margin-bottom: 6px;
+    }
+
+    .email-display {
+      font-size: 18px;
+      color: #4a5568;
+      margin-bottom: 18px;
+      letter-spacing: 0.3px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #e6f4ea;
+      color: #137333;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 7px 18px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #188038;
+      border-radius: 50%;
+    }
+
+    .caption {
+      font-size: 15.5px;
+      line-height: 1.35;
+      color: #64748b;
+      margin-bottom: 26px;
+    }
+
+    .btn {
+      width: 100%;
+      background-color: #1c355e;
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 15px 20px;
+      font-family: inherit;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn:hover {
+      background-color: #152847;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    .credential-box {
+      display: none;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px dashed #cbd5e1;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    .credential-box.active {
+      display: block;
+    }
+
+    .credential-box img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="check-circle">
+      <svg viewBox="0 0 24 24">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    </div>
+
+    <h1>View Profile<br>Credentials</h1>
+
+    <p class="subtitle">
+      Enter the email associated with this profile and complete the check to continue.
+    </p>
+
+    <!-- STEP 1: Verification Form -->
+    <form id="verifyForm" onsubmit="handleVerify(event)">
+      <div class="form-group">
+        <label for="emailInput">Email address</label>
+        <input
+          type="email"
+          id="emailInput"
+          placeholder="Enter email address"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="captchaInput">Captcha check</label>
+        <div class="captcha-row">
+          <div class="captcha-box" id="captchaQuestion">9 + 5 = ?</div>
+          <input
+            type="number"
+            id="captchaInput"
+            class="captcha-input"
+            placeholder="Your answer"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="error-msg" id="errorMsg"></div>
+
+      <button type="submit" class="btn">Continue</button>
+    </form>
+
+    <!-- STEP 2: Confirmed Profile & Show Credentials -->
+    <div id="confirmedSection" class="hidden">
+      <hr class="divider" />
+
+      <div class="name">Daniram Matiyara</div>
+      <div class="email-display">danialex0414@gmail.com</div>
+
+      <div class="badge">
+        <span class="badge-dot"></span>
+        <span>Profile Details Confirmed</span>
+      </div>
+
+      <p class="caption">
+        The email and captcha check were completed on this page.
+      </p>
+
+      <button class="btn" id="toggleBtn" onclick="toggleCredentials()">
+        Show Credentials
+      </button>
+
+      <div class="credential-box" id="credentialBox">
+        <!-- Upload your JPEG to GitHub as 'credential.jpg' -->
+        <img src="certificate.jpg" alt="Profile Credentials" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ALLOWED_EMAIL = 'danialex0414@gmail.com';
+    let num1 = 9;
+    let num2 = 5;
+
+    function generateCaptcha() {
+      num1 = Math.floor(Math.random() * 9) + 1;
+      num2 = Math.floor(Math.random() * 9) + 1;
+      document.getElementById('captchaQuestion').textContent = `${num1} + ${num2} = ?`;
+      document.getElementById('captchaInput').value = '';
+    }
+
+    function handleVerify(event) {
+      event.preventDefault();
+
+      const enteredEmail = document.getElementById('emailInput').value.trim().toLowerCase();
+      const enteredAnswer = parseInt(document.getElementById('captchaInput').value, 10);
+      const errorMsg = document.getElementById('errorMsg');
+
+      if (enteredEmail !== ALLOWED_EMAIL) {
+        errorMsg.textContent = 'Email does not match this profile.';
+        errorMsg.classList.add('show');
+        return;
+      }
+
+      if (enteredAnswer !== num1 + num2) {
+        errorMsg.textContent = 'Incorrect captcha answer. Please try again.';
+        errorMsg.classList.add('show');
+        generateCaptcha();
+        return;
+      }
+
+      // Success: switch to Step 2
+      errorMsg.classList.remove('show');
+      document.getElementById('verifyForm').classList.add('hidden');
+      const confirmed = document.getElementById('confirmedSection');
+      confirmed.classList.remove('hidden');
+      confirmed.classList.add('fade-in');
+    }
+
+    function toggleCredentials() {
+      const box = document.getElementById('credentialBox');
+      const btn = document.getElementById('toggleBtn');
+      const isShowing = box.classList.toggle('active');
+      btn.textContent = isShowing ? 'Hide Credentials' : 'Show Credentials';
+    }
+  </script>
+
+</body>
+</html>
